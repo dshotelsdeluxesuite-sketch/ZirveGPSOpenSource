@@ -1,0 +1,158 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTrackSession(data, userId) {
+      return data.userId is string &&
+        data.userId == userId &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 80 &&
+        data.startedAtMs is number &&
+        data.startedAtMs >= 0 &&
+        data.endedAtMs is number &&
+        data.endedAtMs >= data.startedAtMs &&
+        data.distanceMeters is number &&
+        data.distanceMeters >= 0 &&
+        data.distanceMeters <= 10000000 &&
+        data.maxSpeedKmh is number &&
+        data.maxSpeedKmh >= 0 &&
+        data.maxSpeedKmh <= 1500 &&
+        data.avgSpeedKmh is number &&
+        data.avgSpeedKmh >= 0 &&
+        data.avgSpeedKmh <= 1500 &&
+        data.minAltitudeM is number &&
+        data.minAltitudeM >= -1000 &&
+        data.minAltitudeM <= 20000 &&
+        data.maxAltitudeM is number &&
+        data.maxAltitudeM >= -1000 &&
+        data.maxAltitudeM <= 20000 &&
+        data.maxAltitudeM >= data.minAltitudeM &&
+        data.elevationGainM is number &&
+        data.elevationGainM >= 0 &&
+        data.elevationGainM <= 200000 &&
+        data.pointCount is int &&
+        data.pointCount >= 0 &&
+        data.pointCount <= 100000 &&
+        data.encodedPoints is string &&
+        data.encodedPoints.size() <= 50000 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidWaypoint(data, userId) {
+      return data.userId is string &&
+        data.userId == userId &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 80 &&
+        data.category is string &&
+        data.category in ['SUMMIT', 'CAMP', 'WATER', 'PARKING', 'CUSTOM'] &&
+        data.latitude is number &&
+        data.latitude >= -90 &&
+        data.latitude <= 90 &&
+        data.longitude is number &&
+        data.longitude >= -180 &&
+        data.longitude <= 180 &&
+        data.altitudeM is number &&
+        data.altitudeM >= -1000 &&
+        data.altitudeM <= 20000 &&
+        (!('note' in data) || (data.note is string && data.note.size() <= 300)) &&
+        data.createdAtMs is number &&
+        data.createdAtMs >= 0 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/tracks/{trackId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(trackId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(trackId) &&
+        incoming().keys().hasAll([
+          'userId', 'title', 'startedAtMs', 'endedAtMs',
+          'distanceMeters', 'maxSpeedKmh', 'avgSpeedKmh',
+          'minAltitudeM', 'maxAltitudeM', 'elevationGainM',
+          'pointCount', 'encodedPoints', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'title', 'startedAtMs', 'endedAtMs',
+          'distanceMeters', 'maxSpeedKmh', 'avgSpeedKmh',
+          'minAltitudeM', 'maxAltitudeM', 'elevationGainM',
+          'pointCount', 'encodedPoints', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidTrackSession(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(trackId) &&
+        isValidTrackSession(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'endedAtMs', 'distanceMeters', 'maxSpeedKmh',
+          'avgSpeedKmh', 'minAltitudeM', 'maxAltitudeM', 'elevationGainM',
+          'pointCount', 'encodedPoints', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(trackId);
+    }
+
+    match /users/{userId}/waypoints/{waypointId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(waypointId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(waypointId) &&
+        incoming().keys().hasAll([
+          'userId', 'name', 'category', 'latitude', 'longitude',
+          'altitudeM', 'createdAtMs', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'name', 'category', 'latitude', 'longitude',
+          'altitudeM', 'note', 'createdAtMs', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidWaypoint(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(waypointId) &&
+        isValidWaypoint(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'category', 'latitude', 'longitude', 'altitudeM', 'note', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(waypointId);
+    }
+  }
+}

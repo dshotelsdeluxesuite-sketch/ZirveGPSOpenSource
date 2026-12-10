@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">Zirve GPS</string>
+
+    <!-- Navigation -->
+    <string name="nav_cockpit">Kokpit</string>
+    <string name="nav_map">Harita</string>
+    <string name="nav_vault">Kayıtlar</string>
+
+    <!-- Auth -->
+    <string name="auth_title">Zirve GPS</string>
+    <string name="auth_subtitle">Çevrimdışı Rakım, Hız ve Topoğrafik Harita</string>
+    <string name="auth_description">Dağda, yolda veya uçak modunda tamamen internetsiz çalışır. Tüm rotaların ve işaret noktaların cihazında güvenle saklanır, internet geldiğinde hesabınla otomatik eşitlenir.</string>
+    <string name="auth_sign_in_google">Google ile Giriş Yap</string>
+    <string name="auth_signing_in">Bağlanıyor…</string>
+    <string name="auth_feature_gps">İnternetsiz GPS Rakım &amp; Hız</string>
+    <string name="auth_feature_room">Güvenli Yerel Room Veritabanı</string>
+    <string name="auth_feature_sync">İnternet Gelince Otomatik Eşitleme</string>
+    <string name="auth_hero_cd">Topoğrafik dağ kontur haritası illüstrasyonu</string>
+
+    <!-- Permissions -->
+    <string name="permission_title">Çevrimdışı GPS Erişimi Gerekli</string>
+    <string name="permission_body">Rakım, hız, pusula ve harita takibi tamamen cihazındaki uydu GPS alıcısı üzerinden internetsiz çalışır. Başlamak için konum izni ver.</string>
+    <string name="permission_grant_btn">GPS İznini Aç</string>
+
+    <!-- Sync & Connectivity -->
+    <string name="status_offline">Çevrimdışı</string>
+    <string name="status_online">Çevrimiçi</string>
+    <string name="status_syncing">Eşitleniyor…</string>
+    <string name="status_synced">Bulutla Eşitlendi</string>
+    <string name="status_pending_format">%1$d kayıt bekliyor</string>
+    <string name="action_sync_now">Şimdi Eşitle</string>
+    <string name="action_sign_out">Çıkış Yap</string>
+
+    <!-- Cockpit Telemetry -->
+    <string name="label_altitude">RAKIM</string>
+    <string name="label_speed">HIZ</string>
+    <string name="label_compass">PUSULA</string>
+    <string name="label_max_speed">MAKS HIZ</string>
+    <string name="label_elevation_gain">TIRMANIŞ</string>
+    <string name="label_distance">MESAFE</string>
+    <string name="label_barometer">BAROMETRE</string>
+    <string name="label_accuracy">HASSASİYET</string>
+    <string name="label_coordinates">KOORDİNATLAR</string>
+    <string name="label_vertical_speed">DİKEY HIZ</string>
+    <string name="label_gps_searching">Uydu aranıyor…</string>
+    <string name="label_gps_locked">GPS Kilitli</string>
+    <string name="label_baro_sensor">Barometrik + GPS</string>
+    <string name="label_gps_only">GPS Rakım</string>
+    <string name="action_start_track">Rota Kaydını Başlat</string>
+    <string name="action_stop_save_track">Kaydı Bitir ve Sakla</string>
+    <string name="action_mark_waypoint">Nokta İşaretle</string>
+    <string name="action_calibrate_baro">Barometre Kalibre Et</string>
+    <string name="unit_metric">Metrik (km/s, m)</string>
+    <string name="unit_imperial">İmparatorluk (mil/s, ft)</string>
+
+    <!-- Map -->
+    <string name="map_layer_vector">Taktik Vektör</string>
+    <string name="map_layer_tiles">Karo Önbelleği</string>
+    <string name="map_recenter_cd">Konumuma odaklan</string>
+    <string name="map_zoom_in_cd">Yakınlaştır</string>
+    <string name="map_zoom_out_cd">Uzaklaştır</string>
+    <string name="map_add_waypoint_cd">Yeni işaret noktası ekle</string>
+    <string name="map_offline_ready_hint">Çevrimdışı harita aktif</string>
+
+    <!-- Dialogs & Vault -->
+    <string name="tab_tracks">Rotalar</string>
+    <string name="tab_waypoints">Noktalar</string>
+    <string name="empty_tracks_title">Henüz kayıtlı rota yok</string>
+    <string name="empty_tracks_desc">Kokpit ekranından rota kaydını başlat. İnternetsiz ortamda Room veritabanına güvenle kaydedilir.</string>
+    <string name="empty_waypoints_title">Henüz işaret noktası yok</string>
+    <string name="empty_waypoints_desc">Zirve, kamp, su kaynağı veya park konumunu çevrimdışı olarak haritaya sabitle.</string>
+    <string name="dialog_save_track_title">Rotayı Kaydet</string>
+    <string name="dialog_track_name_label">Rota adı</string>
+    <string name="dialog_add_waypoint_title">İşaret Noktası Ekle</string>
+    <string name="dialog_waypoint_name_label">Nokta adı</string>
+    <string name="dialog_waypoint_note_label">Not (isteğe bağlı)</string>
+    <string name="dialog_calibrate_title">Barometre Kalibrasyonu (QNH)</string>
+    <string name="dialog_calibrate_desc">Deniz seviyesi basıncını (hPa) ayarlayarak veya mevcut GPS rakımı ile eşitleyerek barometrik rakımı hassaslaştır.</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_sync_gps_qnh">GPS ile Kalibre Et</string>
+    <string name="badge_local_pending">Yerel • Bekliyor</string>
+    <string name="badge_cloud_synced">Eşitlendi</string>
+</resources>

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "353445040899",
+    "project_id": "unified-skein-464106-v8",
+    "storage_bucket": "unified-skein-464106-v8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:353445040899:android:12a0784747bde5c7740f36",
+        "android_client_info": {
+          "package_name": "com.aistudio.zirvegps.rkmvxt"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "353445040899-akgv4oi7etv8pc0v0er376arp03qcu59.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.zirvegps.rkmvxt",
+            "certificate_hash": "e1d8032d5f399e4b06adbf76fddf23b2e3084c64"
+          }
+        },
+        {
+          "client_id": "353445040899-itmq9dtll04ms1buv0gihibg4ho0pnhl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDRySvNQmdRcX8t387JUTfIYQ0qZxYpFLM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "353445040899-itmq9dtll04ms1buv0gihibg4ho0pnhl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

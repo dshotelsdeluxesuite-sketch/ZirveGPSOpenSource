@@ -1,0 +1,6 @@
+{
+  "name": "Zirve GPS",
+  "description": "Çevrimdışı GPS rakım, hız, pusula ve harita takip uygulaması; Room yerel veritabanı ve otomatik bulut senkronizasyonu ile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

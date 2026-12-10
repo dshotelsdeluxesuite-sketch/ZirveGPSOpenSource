@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "TrackSession": {
+      "title": "TrackSession",
+      "description": "Recorded offline GPS track session with altitude, speed, distance, and compact route polyline synced per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this track session"
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the recorded route"
+        },
+        "startedAtMs": {
+          "type": "number",
+          "description": "Epoch milliseconds when recording started"
+        },
+        "endedAtMs": {
+          "type": "number",
+          "description": "Epoch milliseconds when recording ended"
+        },
+        "distanceMeters": {
+          "type": "number",
+          "description": "Total recorded track distance in meters"
+        },
+        "maxSpeedKmh": {
+          "type": "number",
+          "description": "Peak recorded speed in km/h"
+        },
+        "avgSpeedKmh": {
+          "type": "number",
+          "description": "Average speed in km/h"
+        },
+        "minAltitudeM": {
+          "type": "number",
+          "description": "Lowest recorded altitude in meters"
+        },
+        "maxAltitudeM": {
+          "type": "number",
+          "description": "Highest recorded altitude in meters"
+        },
+        "elevationGainM": {
+          "type": "number",
+          "description": "Cumulative positive elevation gain in meters"
+        },
+        "pointCount": {
+          "type": "integer",
+          "description": "Total GPS points captured during the session"
+        },
+        "encodedPoints": {
+          "type": "string",
+          "description": "Compact semicolon-separated lat,lon,alt polyline samples"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation and update"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "startedAtMs",
+        "endedAtMs",
+        "distanceMeters",
+        "maxSpeedKmh",
+        "avgSpeedKmh",
+        "minAltitudeM",
+        "maxAltitudeM",
+        "elevationGainM",
+        "pointCount",
+        "encodedPoints",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Waypoint": {
+      "title": "Waypoint",
+      "description": "Saved offline GPS waypoint marker with coordinates, elevation, category, and optional note.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this waypoint"
+        },
+        "name": {
+          "type": "string",
+          "description": "User-defined waypoint label"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["SUMMIT", "CAMP", "WATER", "PARKING", "CUSTOM"],
+          "description": "Waypoint category icon type"
+        },
+        "latitude": {
+          "type": "number",
+          "description": "WGS84 latitude in degrees (-90..90)"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "WGS84 longitude in degrees (-180..180)"
+        },
+        "altitudeM": {
+          "type": "number",
+          "description": "Recorded elevation in meters"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional field note for the waypoint"
+        },
+        "createdAtMs": {
+          "type": "number",
+          "description": "Local client epoch milliseconds when waypoint was marked offline"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation and update"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "latitude",
+        "longitude",
+        "altitudeM",
+        "createdAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tracks/{trackId}": {
+      "schema": {
+        "$ref": "#/entities/TrackSession"
+      },
+      "description": "Per-user synced offline GPS track sessions"
+    },
+    "/users/{userId}/waypoints/{waypointId}": {
+      "schema": {
+        "$ref": "#/entities/Waypoint"
+      },
+      "description": "Per-user synced offline GPS waypoints"
+    }
+  }
+}
